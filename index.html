@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>Strategic Overdrive</title>
+<style>
+body{margin:0;padding:20px;background:#09090d;color:white;font-family:Arial}
+h1{color:#ff344f}
+small{color:#888}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{background:#191922;border:1px solid #542332;border-radius:12px;padding:14px}
+h3{color:#ff5269;font-size:14px}
+button{background:#a51e37;color:white;border:0;padding:10px;border-radius:7px}
+section{margin-top:20px}
+input{background:#191922;color:white;padding:12px;border:1px solid #555;width:90%}
+</style>
+</head>
+<body>
+<small>PROJECT PHOENIX / MOBILE SYSTEM</small>
+<h1>STRATEGIC OVERDRIVE</h1>
+<p>POLANDBALL GO COMPANION</p>
+<h2>COMMAND CENTER</h2>
+<div class="grid">
+<article><h3>PVP GODMODE ANALYZER</h3><button onclick="openModule('PVP Analyzer')">OPEN</button></article>
+<article><h3>POLBIE BUILDER</h3><button onclick="openModule('Polbie Builder')">OPEN</button></article>
+<article><h3>RAID SURVIVAL ENGINE</h3><button onclick="openModule('Raid Survival')">OPEN</button></article>
+<article><h3>TERRITORY EMPIRE</h3><button onclick="openModule('Territory Empire')">OPEN</button></article>
+<article><h3>DUEL PREDICTOR</h3><button onclick="openModule('Duel Predictor')">OPEN</button></article>
+<article><h3>SIEGE ALERT</h3><button onclick="openModule('Siege Alert')">OPEN</button></article>
+<article><h3>BATTLE AUTOPILOT</h3><button onclick="openModule('Battle Autopilot')">OPEN</button></article>
+</div>
+<section>
+<h2 id="module">SYSTEM CONSOLE</h2>
+<input id="notes" placeholder="Enter battle information">
+<p><button onclick="analyze()">ANALYZE</button></p>
+<p id="result"></p>
+</section>
+<script>
+function openModule(name){
+ document.getElementById('module').textContent=name;
+ document.getElementById('result').textContent='Module selected. Enter your game data.';
+}
+function analyze(){
+ let value=document.getElementById('notes').value;
+ document.getElementById('result').textContent=value?
+ 'Input received: '+value:'Enter information first.';
+}
+</script>
+</body>
+</html>
